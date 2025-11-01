@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>드래곤 퀘스트 - 테스트</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(0,0,0,0.7);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        .game-area {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 10px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .stat {
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .action-btn {
+            padding: 15px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .action-btn:hover {
+            background: #219a52;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐉 드래곤 퀘스트</h1>
+
+        <!-- 시작 화면 -->
+        <div id="start-screen">
+            <p>웹 기반 판타지 RPG</p>
+            <input type="text" id="player-name" placeholder="영웅의 이름을 입력하세요" maxlength="20">
+            <select id="player-class">
+                <option value="warrior">⚔️ 전사 - 강력한 근접 공격</option>
+                <option value="mage">🔮 마법사 - 강력한 마법 공격</option>
+                <option value="archer">🏹 궁수 - 빠른 원거리 공격</option>
+                <option value="priest">✨ 성직자 - 치유와 보조 마법</option>
+            </select>
+            <button id="start-game-btn">모험 시작</button>
+        </div>
+
+        <!-- 게임 화면 -->
+        <div id="game-screen" class="game-area">
+            <h2 id="player-info">플레이어 정보</h2>
+            <div class="stats">
+                <div class="stat">
+                    <strong>레벨:</strong> <span id="level">1</span>
+                </div>
+                <div class="stat">
+                    <strong>체력:</strong> <span id="hp">100/100</span>
+                </div>
+                <div class="stat">
+                    <strong>마나:</strong> <span id="mp">50/50</span>
+                </div>
+                <div class="stat">
+                    <strong>골드:</strong> <span id="gold">100</span>
+                </div>
+            </div>
+
+            <h3>📍 현재 위치: <span id="location">평화로운 마을</span></h3>
+            <p id="location-desc">안전한 마을입니다. 상점과 여관이 있습니다.</p>
+
+            <div class="actions">
+                <button class="action-btn" onclick="visitShop()">🏪 상점 방문</button>
+                <button class="action-btn" onclick="restAtInn()">🏨 여관 휴식</button>
+                <button class="action-btn" onclick="exploreForest()">🌲 숲 탐험</button>
+                <button class="action-btn" onclick="fightMonster()">⚔️ 몬스터 전투</button>
+            </div>
+
+            <div id="message" style="margin-top: 20px; padding: 15px; background: rgba(52,152,219,0.3); border-radius: 5px; display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // 간단한 게임 상태
+        let player = null;
+        let currentLocation = 'village';
+
+        // 플레이어 클래스
+        class Player {
+            constructor(name, playerClass) {
+                this.name = name;
+                this.class = playerClass;
+                this.level = 1;
+                this.hp = 100;
+                this.maxHp = 100;
+                this.mp = 50;
+                this.maxMp = 50;
+                this.gold = 100;
+                this.exp = 0;
+            }
+        }
+
+        // 게임 시작
+        document.getElementById('start-game-btn').addEventListener('click', function() {
+            console.log('시작 버튼 클릭됨');
+
+            const name = document.getElementById('player-name').value.trim();
+            const playerClass = document.getElementById('player-class').value;
+
+            if (!name) {
+                alert('캐릭터 이름을 입력해주세요!');
+                return;
+            }
+
+            // 플레이어 생성
+            player = new Player(name, playerClass);
+            console.log('플레이어 생성:', player);
+
+            // 화면 전환
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('game-screen').style.display = 'block';
+
+            // UI 업데이트
+            updateUI();
+
+            showMessage(`${name}님, 모험을 시작합니다! 🎉`);
+        });
+
+        // UI 업데이트
+        function updateUI() {
+            if (!player) return;
+
+            document.getElementById('player-info').textContent =
+                `${player.name} (${getClassName(player.class)})`;
+            document.getElementById('level').textContent = player.level;
+            document.getElementById('hp').textContent = `${player.hp}/${player.maxHp}`;
+            document.getElementById('mp').textContent = `${player.mp}/${player.maxMp}`;
+            document.getElementById('gold').textContent = player.gold;
+        }
+
+        // 클래스 이름 변환
+        function getClassName(classId) {
+            const names = {
+                warrior: '전사',
+                mage: '마법사',
+                archer: '궁수',
+                priest: '성직자'
+            };
+            return names[classId] || classId;
+        }
+
+        // 메시지 표시
+        function showMessage(text) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.style.display = 'block';
+
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // 게임 액션들
+        function visitShop() {
+            showMessage('🏪 상점에 오신 것을 환영합니다! (상점 기능은 곧 추가될 예정입니다)');
+        }
+
+        function restAtInn() {
+            if (player.gold >= 20) {
+                player.gold -= 20;
+                player.hp = player.maxHp;
+                player.mp = player.maxMp;
+                updateUI();
+                showMessage('🏨 여관에서 휴식했습니다! 체력과 마나가 완전히 회복되었습니다! (-20 골드)');
+            } else {
+                showMessage('💰 골드가 부족합니다! (20 골드 필요)');
+            }
+        }
+
+        function exploreForest() {
+            document.getElementById('location').textContent = '어두운 숲';
+            document.getElementById('location-desc').textContent = '위험한 몬스터들이 서식하는 숲입니다.';
+            currentLocation = 'forest';
+
+            if (Math.random() < 0.3) {
+                const gold = Math.floor(Math.random() * 20) + 10;
+                player.gold += gold;
+                updateUI();
+                showMessage(`🌲 숲에서 ${gold} 골드를 발견했습니다!`);
+            } else {
+                showMessage('🌲 숲을 탐험했지만 아무것도 찾지 못했습니다...');
+            }
+        }
+
+        function fightMonster() {
+            const monsters = ['고블린', '오크', '해골'];
+            const monster = monsters[Math.floor(Math.random() * monsters.length)];
+
+            if (Math.random() < 0.7) {
+                const exp = Math.floor(Math.random() * 30) + 20;
+                const gold = Math.floor(Math.random() * 25) + 15;
+                player.gold += gold;
+                player.exp += exp;
+
+                if (player.exp >= 100) {
+                    player.level++;
+                    player.exp -= 100;
+                    player.maxHp += 20;
+                    player.maxMp += 10;
+                    player.hp = player.maxHp;
+                    player.mp = player.maxMp;
+                    showMessage(`⚔️ ${monster}을(를) 물리쳤습니다! +${exp} 경험치, +${gold} 골드 🎉 레벨업!`);
+                } else {
+                    showMessage(`⚔️ ${monster}을(를) 물리쳤습니다! +${exp} 경험치, +${gold} 골드`);
+                }
+
+                updateUI();
+            } else {
+                const damage = Math.floor(Math.random() * 20) + 10;
+                player.hp = Math.max(0, player.hp - damage);
+                updateUI();
+
+                if (player.hp <= 0) {
+                    showMessage(`💀 ${monster}에게 패배했습니다! 마을로 돌아갑니다...`);
+                    player.hp = Math.floor(player.maxHp * 0.5);
+                    updateUI();
+                } else {
+                    showMessage(`⚔️ ${monster}과(와) 전투했지만 ${damage} 데미지를 받았습니다!`);
+                }
+            }
+        }
+
+        console.log('게임 스크립트 로드 완료');
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Node modules
+server/node_modules/
+node_modules/
+
+# Database files
+server/database/*.db
+server/database/*.db-journal
+
+# Environment variables
+.env
+server/.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Build files
+dist/
+build/

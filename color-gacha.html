@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 색깔 뽑기 - Color Gacha</title>
+    <link rel="stylesheet" href="color-gacha.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 헤더 -->
+        <header class="game-header">
+            <div class="logo">
+                <h1>🎨 색깔 뽑기</h1>
+                <p>Color Gacha Game</p>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-icon">🖌️</span>
+                    <span class="stat-label">붓</span>
+                    <span class="stat-value" id="brush-count">5000</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">💰</span>
+                    <span class="stat-label">초당 수익</span>
+                    <span class="stat-value" id="income-rate">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">📦</span>
+                    <span class="stat-label">인벤토리</span>
+                    <span class="stat-value" id="inventory-count">0/10</span>
+                </div>
+            </div>
+            <div class="controls">
+                <button class="control-btn" id="save-btn">💾 저장</button>
+                <button class="control-btn" id="load-btn">📁 불러오기</button>
+                <button class="control-btn" id="reset-btn">🔄 초기화</button>
+            </div>
+        </header>
+
+        <!-- 메인 콘텐츠 -->
+        <main class="game-main">
+            <!-- 뽑기 섹션 -->
+            <section class="gacha-section">
+                <div class="gacha-header">
+                    <h2>🎲 색깔 뽑기</h2>
+                    <p>희귀한 색깔을 뽑아서 붓을 벌어보세요!</p>
+                </div>
+
+                <div class="gacha-machine">
+                    <div class="gacha-display" id="gacha-display">
+                        <div class="gacha-preview" id="gacha-preview">
+                            <div class="preview-text" id="preview-text">클릭하여 뽑기!</div>
+                            <div class="roulette-display" id="roulette-display"></div>
+                        </div>
+                    </div>
+
+                    <div class="gacha-controls">
+                        <button class="gacha-btn basic" id="basic-pull">
+                            <span class="btn-text">기본 뽑기</span>
+                            <span class="btn-cost">100 붓</span>
+                        </button>
+                        <button class="gacha-btn advanced" id="advanced-pull">
+                            <span class="btn-text">고급 뽑기</span>
+                            <span class="btn-cost">500 붓</span>
+                            <span class="btn-bonus">확률 +50%!</span>
+                        </button>
+                        <button class="gacha-btn premium" id="premium-pull">
+                            <span class="btn-text">프리미엄 뽑기</span>
+                            <span class="btn-cost">2.5K 붓</span>
+                            <span class="btn-bonus">확률 +100%!</span>
+                        </button>
+                        <button class="gacha-btn mega" id="mega-pull">
+                            <span class="btn-text">메가 뽑기</span>
+                            <span class="btn-cost">10K 붓</span>
+                            <span class="btn-bonus">최고 확률!</span>
+                        </button>
+                        <button class="gacha-btn ultra" id="ultra-pull">
+                            <span class="btn-text">울트라 뽑기</span>
+                            <span class="btn-cost">50K 붓</span>
+                            <span class="btn-bonus">극강 확률!</span>
+                        </button>
+                        <button class="gacha-btn supreme" id="supreme-pull">
+                            <span class="btn-text">슈프림 뽑기</span>
+                            <span class="btn-cost">250K 붓</span>
+                            <span class="btn-bonus">전설 확률!</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 확률 표시 -->
+                <div class="rates-info">
+                    <h3>🎯 뽑기별 확률</h3>
+                    <div class="rates-grid">
+                        <div class="rate-column">
+                            <h4>기본 뽑기 (100 붓)</h4>
+                            <div class="rate-list">
+                                <div class="rate-item common"><span>COMMON: 75%</span></div>
+                                <div class="rate-item rare"><span>RARE: 18%</span></div>
+                                <div class="rate-item super-rare"><span>SUPER RARE: 5%</span></div>
+                                <div class="rate-item epic"><span>EPIC: 1.5%</span></div>
+                                <div class="rate-item legendary"><span>LEGENDARY: 0.4%</span></div>
+                                <div class="rate-item mythic"><span>MYTHIC: 0.1%</span></div>
+                            </div>
+                        </div>
+                        <div class="rate-column">
+                            <h4>고급 뽑기 (500 붓)</h4>
+                            <div class="rate-list">
+                                <div class="rate-item common"><span>COMMON: 54%</span></div>
+                                <div class="rate-item rare"><span>RARE: 27%</span></div>
+                                <div class="rate-item super-rare"><span>SUPER RARE: 10%</span></div>
+                                <div class="rate-item epic"><span>EPIC: 3.75%</span></div>
+                                <div class="rate-item legendary"><span>LEGENDARY: 1.2%</span></div>
+                                <div class="rate-item mythic"><span>MYTHIC: 0.35%</span></div>
+                            </div>
+                        </div>
+                        <div class="rate-column">
+                            <h4>프리미엄 뽑기 (2.5K 붓)</h4>
+                            <div class="rate-list">
+                                <div class="rate-item common"><span>COMMON: 39%</span></div>
+                                <div class="rate-item rare"><span>RARE: 36%</span></div>
+                                <div class="rate-item super-rare"><span>SUPER RARE: 15%</span></div>
+                                <div class="rate-item epic"><span>EPIC: 6%</span></div>
+                                <div class="rate-item legendary"><span>LEGENDARY: 2%</span></div>
+                                <div class="rate-item mythic"><span>MYTHIC: 0.6%</span></div>
+                            </div>
+                        </div>
+                        <div class="rate-column">
+                            <h4>메가 뽑기 (10K 붓)</h4>
+                            <div class="rate-list">
+                                <div class="rate-item common"><span>COMMON: 20%</span></div>
+                                <div class="rate-item rare"><span>RARE: 54%</span></div>
+                                <div class="rate-item super-rare"><span>SUPER RARE: 25%</span></div>
+                                <div class="rate-item epic"><span>EPIC: 12%</span></div>
+                                <div class="rate-item legendary"><span>LEGENDARY: 4%</span></div>
+                                <div class="rate-item mythic"><span>MYTHIC: 1.2%</span></div>
+                                <div class="rate-item divine"><span>DIVINE: 0.75%</span></div>
+                            </div>
+                        </div>
+                        <div class="rate-column">
+                            <h4>울트라 뽑기 (50K 붓)</h4>
+                            <div class="rate-list">
+                                <div class="rate-item super-rare"><span>SUPER RARE: 45%</span></div>
+                                <div class="rate-item epic"><span>EPIC: 35%</span></div>
+                                <div class="rate-item legendary"><span>LEGENDARY: 12%</span></div>
+                                <div class="rate-item mythic"><span>MYTHIC: 5%</span></div>
+                                <div class="rate-item divine"><span>DIVINE: 3%</span></div>
+                            </div>
+                            <p style="color: #ffd700; font-size: 0.9rem; text-align: center; margin-top: 0.5rem;">✨ Super Rare 이상 보장!</p>
+                        </div>
+                        <div class="rate-column">
+                            <h4>슈프림 뽑기 (250K 붓)</h4>
+                            <div class="rate-list">
+                                <div class="rate-item super-rare"><span>SUPER RARE: 25%</span></div>
+                                <div class="rate-item epic"><span>EPIC: 35%</span></div>
+                                <div class="rate-item legendary"><span>LEGENDARY: 25%</span></div>
+                                <div class="rate-item mythic"><span>MYTHIC: 10%</span></div>
+                                <div class="rate-item divine"><span>DIVINE: 5%</span></div>
+                            </div>
+                            <p style="color: #ffd700; font-size: 0.9rem; text-align: center; margin-top: 0.5rem;">⭐ Super Rare 이상 보장!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 인벤토리 섹션 -->
+            <section class="inventory-section">
+                <div class="inventory-header">
+                    <h2>📦 색깔 인벤토리</h2>
+                    <div class="inventory-info">
+                        <p id="inventory-capacity">최대 10개까지 보유 가능</p>
+                        <button class="action-btn expand-btn" id="expand-inventory">📈 인벤토리 확장</button>
+                    </div>
+                </div>
+
+                <div class="inventory-grid" id="inventory-grid">
+                    <!-- 인벤토리 슬롯들이 여기에 동적으로 생성됩니다 -->
+                </div>
+
+                <div class="inventory-actions">
+                    <button class="action-btn" id="sort-by-rarity">등급순 정렬</button>
+                    <button class="action-btn" id="sort-by-income">수익순 정렬</button>
+                    <button class="action-btn" id="sell-all-common">일반 색깔 모두 판매</button>
+                    <button class="action-btn fusion-btn" id="open-fusion">🔮 색깔 합성</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- 결과 모달 -->
+        <div class="modal" id="result-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🎉 뽑기 결과</h3>
+                    <button class="close-btn" id="close-modal">&times;</button>
+                </div>
+                <div class="modal-body" id="modal-results">
+                    <!-- 뽑기 결과가 여기에 표시됩니다 -->
+                </div>
+                <div class="modal-footer">
+                    <button class="btn confirm-btn" id="confirm-results">확인</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 판매 확인 모달 -->
+        <div class="modal" id="sell-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>💰 색깔 판매</h3>
+                    <button class="close-btn" id="close-sell-modal">&times;</button>
+                </div>
+                <div class="modal-body" id="sell-modal-body">
+                    <div class="sell-preview" id="sell-preview">
+                        <!-- 판매할 색깔 미리보기 -->
+                    </div>
+                    <p>정말로 이 색깔을 판매하시겠습니까?</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn cancel-btn" id="cancel-sell">취소</button>
+                    <button class="btn confirm-btn" id="confirm-sell">판매</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 인벤토리 가득참 경고 모달 -->
+        <div class="modal" id="full-inventory-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>⚠️ 인벤토리 가득참</h3>
+                    <button class="close-btn" id="close-full-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>인벤토리가 가득 찼습니다!</p>
+                    <p>색깔을 판매하거나 정리한 후 다시 뽑기를 시도하세요.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn confirm-btn" id="confirm-full">확인</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 색깔 합성 모달 -->
+        <div class="modal" id="fusion-modal">
+            <div class="modal-content fusion-modal-content">
+                <div class="modal-header">
+                    <h3>🔮 색깔 합성</h3>
+                    <button class="close-btn" id="close-fusion-modal">&times;</button>
+                </div>
+                <div class="modal-body fusion-body">
+                    <div class="fusion-info">
+                        <h4>합성 규칙</h4>
+                        <p>같은 등급의 색깔 3개를 합성하여 더 높은 등급을 만들 수 있습니다.</p>
+                        <div class="fusion-rates">
+                            <div class="fusion-rate-item">COMMON 3개 → RARE (60% 성공률)</div>
+                            <div class="fusion-rate-item">RARE 3개 → SUPER RARE (45% 성공률)</div>
+                            <div class="fusion-rate-item">SUPER RARE 3개 → EPIC (30% 성공률)</div>
+                            <div class="fusion-rate-item">EPIC 3개 → LEGENDARY (20% 성공률)</div>
+                            <div class="fusion-rate-item">LEGENDARY 3개 → MYTHIC (10% 성공률)</div>
+                        </div>
+                    </div>
+
+                    <div class="fusion-interface">
+                        <div class="fusion-selection">
+                            <h4>합성할 등급 선택</h4>
+                            <div class="rarity-tabs" id="rarity-tabs">
+                                <!-- 동적으로 생성됩니다 -->
+                            </div>
+                        </div>
+
+                        <div class="fusion-materials" id="fusion-materials">
+                            <p>등급을 선택하면 합성 가능한 색깔들이 표시됩니다.</p>
+                        </div>
+
+                        <div class="fusion-status" id="fusion-status" style="text-align: center; margin: 1rem 0; display: none;">
+                            <p style="color: var(--highlight-bg); font-weight: bold;">
+                                선택된 재료: <span id="selected-count">0</span>/3
+                            </p>
+                        </div>
+
+                        <div class="fusion-preview" id="fusion-preview">
+                            <div class="selected-materials">
+                                <div class="material-slot empty">
+                                    <div class="slot-number">1</div>
+                                    ?
+                                </div>
+                                <div class="material-slot empty">
+                                    <div class="slot-number">2</div>
+                                    ?
+                                </div>
+                                <div class="material-slot empty">
+                                    <div class="slot-number">3</div>
+                                    ?
+                                </div>
+                            </div>
+                            <div class="fusion-arrow">→</div>
+                            <div class="result-preview">
+                                <div class="result-slot empty">?</div>
+                                <div class="success-rate" id="success-rate">성공률: -</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn cancel-btn" id="cancel-fusion">취소</button>
+                    <button class="btn confirm-btn" id="execute-fusion" disabled>합성 실행</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 알림 시스템 -->
+        <div class="notification-container" id="notification-container">
+            <!-- 알림들이 여기에 동적으로 추가됩니다 -->
+        </div>
+
+        <!-- 로딩 오버레이 -->
+        <div class="loading-overlay" id="loading-overlay">
+            <div class="spinner"></div>
+            <p>색깔을 뽑고 있습니다...</p>
+        </div>
+    </div>
+
+    <script src="color-gacha.js"></script>
+</body>
+</html>
